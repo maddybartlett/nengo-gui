@@ -499,6 +499,8 @@ class NetGraph(Component):
             self.create_object(client, node, obj_type="node", parent=parent)
         for net in network.networks:
             self.create_object(client, net, obj_type="net", parent=parent)
+            for conn in net.connections:
+                self.create_connection(client, conn, parent=parent)
         for conn in network.connections:
             self.create_connection(client, conn, parent=parent)
         self.page.config[network].expanded = True
